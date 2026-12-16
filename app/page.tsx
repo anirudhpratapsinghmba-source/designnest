@@ -38,6 +38,7 @@ export default function Home() {
   const [cart, setCart] = useState<number[]>([]);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [notice, setNotice] = useState("");
+  const [checkingOut, setCheckingOut] = useState(false);
 
   const filtered = useMemo(() => products.filter((p) =>
     (active === "All" || p.category === active) &&
@@ -48,6 +49,69 @@ export default function Home() {
     setCart((current) => current.includes(id) ? current : [...current, id]);
     setNotice("Added to your bag");
     window.setTimeout(() => setNotice(""), 2200);
+  }
+
+  async function checkout() {
+    if (!cart.length || checkingOut) return;
+    setCheckingOut(true);
+    setNotice("Preparing secure checkout...");
+    try {
+      const orderResponse = await fetch("/api/razorpay/create-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ productIds: cart })
+      });
+      const order = await orderResponse.json();
+      if (!orderResponse.ok) throw new Error(order.error || "Could not prepare checkout.");
+      if (!window.Razorpay) {
+        await new Promise<void>((resolve, reject) => {
+          const existing = document.querySelector<HTMLScriptElement>('script[src="https://checkout.razorpay.com/v1/checkout.js"]');
+          if (existing) {
+            if (window.Razorpay) return resolve();
+            existing.addEventListener("load", () => resolve(), { once: true });
+            existing.addEventListener("error", () => reject(new Error("Payment gateway did not load.")), { once: true });
+            return;
+          }
+          const script = document.createElement("script");
+          script.src = "https://checkout.razorpay.com/v1/checkout.js";
+          script.onload = () => resolve();
+          script.onerror = () => reject(new Error("Payment gateway did not load."));
+          document.body.appendChild(script);
+        });
+      }
+      const RazorpayCheckout = window.Razorpay;
+      if (!RazorpayCheckout) throw new Error("Payment gateway unavailable.");
+      const popup = new RazorpayCheckout({
+        key: order.keyId,
+        amount: order.amount,
+        currency: order.currency,
+        name: "DesignNest",
+        description: "Premium digital assets",
+        order_id: order.orderId,
+        theme: { color: "#29243d" },
+        handler: async (payment: { razorpay_payment_id: string; razorpay_order_id: string; razorpay_signature: string }) => {
+          try {
+            const response = await fetch("/api/razorpay/verify-payment", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payment)
+            });
+            const result = await response.json();
+            if (!response.ok || !result.verified) throw new Error("Payment verification failed. Contact support before trying again.");
+            setCart([]);
+            setNotice("Payment verified! Your order has been received. Digital delivery is being set up.");
+          } catch (error) {
+            setNotice(error instanceof Error ? error.message : "Payment verification failed.");
+          }
+        },
+        modal: { ondismiss: () => setNotice("Checkout closed. Your items are still in the bag.") }
+      });
+      popup.open();
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Checkout could not start.");
+    } finally {
+      setCheckingOut(false);
+    }
   }
 
   return (
@@ -63,7 +127,7 @@ export default function Home() {
         </nav>
         <div className="header-actions">
           <label className="search-box"><Search size={16} /><input aria-label="Search products" placeholder="Search anything..." value={search} onChange={(e) => { setSearch(e.target.value); setActive("All"); }} /><kbd>⌘ K</kbd></label>
-          <button className="icon-button bag-button" aria-label="Shopping bag" onClick={() => setNotice(cart.length ? `${cart.length} item(s) in your bag — checkout setup coming next.` : "Your bag is empty")}><ShoppingBag size={19} /><span>{cart.length}</span></button>
+          <button className="icon-button bag-button" aria-label="Shopping bag" onClick={() => cart.length ? void checkout() : setNotice("Your bag is empty")}><ShoppingBag size={19} /><span>{cart.length}</span></button>
           <button className="menu-toggle" aria-label="Toggle menu" onClick={() => setMobileMenu(!mobileMenu)}>{mobileMenu ? <X /> : <Menu />}</button>
         </div>
       </header>
@@ -112,6 +176,7 @@ export default function Home() {
       <section className="newsletter"><div><div className="eyebrow"><span className="eyebrow-line" /> NOTES FROM THE NEST</div><h2>A little inspiration<br />in your <em>inbox.</em></h2></div><form onSubmit={(e) => { e.preventDefault(); setNotice("Thanks! Newsletter signup will be connected soon."); }}><input type="email" required placeholder="Your email address" aria-label="Your email address" /><button type="submit">Count me in <ArrowUpRight size={16} /></button><small>No noise. Just good ideas, occasionally.</small></form></section>
 
       <footer className="footer"><a className="logo" href="#"><span className="logo-mark"><Layers3 size={19} /></span>designnest<span className="logo-dot">.</span></a><span>Digital goods for people making things happen.</span><div><a href="#explore">Shop</a><a href="#categories">Categories</a><a href="mailto:hello@designnest.store">Contact</a></div><small>© 2026 DesignNest. Made for makers.</small></footer>
+      {cart.length > 0 && <button type="button" className="checkout-floating" onClick={() => void checkout()} disabled={checkingOut}>{checkingOut ? "Preparing…" : `Checkout ${cart.length} item(s) · ${money(cart.reduce((sum, id) => sum + (products.find(p => p.id === id)?.price ?? 0), 0))}`}</button>}
       {notice && <div className="toast" role="status">{notice}<button aria-label="Dismiss" onClick={() => setNotice("")}><X size={15} /></button></div>}
     </main>
   );
