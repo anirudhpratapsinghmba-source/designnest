@@ -19,7 +19,9 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json();
-    const ids = Array.isArray(body.productIds) ? [...new Set(body.productIds.map(Number))] : [];
+    const ids: number[] = Array.isArray(body.productIds)
+      ? Array.from(new Set<number>((body.productIds as unknown[]).map((value) => Number(value))))
+      : [];
     if (!ids.length || ids.some((id: number) => !CATALOG[id])) {
       return NextResponse.json({ error: "Please select valid products." }, { status: 400 });
     }
