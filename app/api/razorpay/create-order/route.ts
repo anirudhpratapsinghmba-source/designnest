@@ -1,3 +1,4 @@
+import {asset} from "../assets";
 import { NextResponse } from "next/server";
 import Razorpay from "razorpay";
 
@@ -26,6 +27,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Please select valid products." }, { status: 400 });
     }
 
+    if(ids.some(id=>!asset(id))) return NextResponse.json({error:"These downloads are not available yet."},{status:503});
+    await Promise.all(ids.map(async id=>{const file=await fetch(asset(id)!,{method:"HEAD",cache:"no-store",signal:AbortSignal.timeout(6000)}); if(!file.ok || file.headers.get("content-type")?.includes("text/html")) throw Error("Unavailable");}));
     const total = ids.reduce((sum: number, id: number) => sum + CATALOG[id].price, 0);
     const razorpay = new Razorpay({ key_id: keyId, key_secret: keySecret });
     const order = await razorpay.orders.create({
