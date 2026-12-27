@@ -11,13 +11,13 @@
   <circle cx="60" cy="640" r="210" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="3" stroke-dasharray="10 12"/>
   <text x="80" y="105" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" fill="#ffffff">Design<tspan fill="#c9b8ff">Nest</tspan></text>
   <text x="82" y="150" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" letter-spacing="5" fill="#ffd84d">CREATOR MEGA BUNDLE</text>
-  <text x="80" y="248" font-family="Georgia, 'Times New Roman', serif" font-size="76" font-weight="700" fill="#ffffff">Roz ka content sochna band.</text>
-  <text x="80" y="338" font-family="Georgia, 'Times New Roman', serif" font-size="76" font-weight="700" font-style="italic" fill="#ffd84d">Ready system se post karo.</text>
+  <text x="80" y="248" font-family="Georgia, 'Times New Roman', serif" font-size="76" font-weight="700" fill="#ffffff">Stop wondering what to post.</text>
+  <text x="80" y="338" font-family="Georgia, 'Times New Roman', serif" font-size="76" font-weight="700" font-style="italic" fill="#ffd84d">Post with a ready system.</text>
   <text x="82" y="408" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#e3dcff">100 reel ideas · 120 prompts · 30-day calendar · brand kit · planner · pitch deck</text>
   <g font-family="Arial, Helvetica, sans-serif" font-weight="700">
     <rect x="80" y="462" width="330" height="86" rx="43" fill="#ffd84d"/>
     <text x="245" y="520" text-anchor="middle" font-size="42" fill="#17131f">₹299 <tspan font-size="28" fill="#5c4a12" text-decoration="line-through">₹999</tspan></text>
     <text x="448" y="500" font-size="28" fill="#ffffff">6 products + 5 bonuses</text>
-    <text x="448" y="540" font-size="24" font-weight="400" fill="#cfc4f5">Alag-alag total ₹2,244 · One-time payment · Files WhatsApp par</text>
+    <text x="448" y="540" font-size="24" font-weight="400" fill="#cfc4f5">Individual total ₹2,244 · One-time payment · Files on WhatsApp</text>
   </g>
 </svg>
