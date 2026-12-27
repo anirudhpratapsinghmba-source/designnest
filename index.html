@@ -216,20 +216,30 @@ nav{position:sticky;top:0;z-index:80;background:rgba(248,243,234,.92);backdrop-f
 .chips span{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:11px 17px;font-weight:700;font-size:14.5px}
 .fit-box .checks{font-size:15.5px}
 
-/* ---------- How it works ---------- */
-.how-sub{font-family:Fraunces,Georgia,serif;font-size:27px;margin:0 0 20px}
-.how-sub span{color:var(--purple)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:44px}
-.steps.three{grid-template-columns:repeat(3,1fr);margin-bottom:0}
-.step{background:var(--ink);color:#fff;border-radius:var(--radius);padding:28px}
-.step.light-card{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
-.step .n{font-family:Fraunces,Georgia,serif;font-size:42px;font-weight:700;color:var(--lilac);line-height:1}
-.step.light-card .n{color:var(--purple)}
-.step h3{font-size:22px;margin:14px 0 9px}
-.step p{color:#cfc9dd;line-height:1.65;font-size:15px}
-.step.light-card p{color:var(--muted)}
-.step p strong{color:#fff}
-.step.light-card p strong{color:var(--ink)}
+/* ---------- Value / trust (replaces steps) ---------- */
+.value-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:stretch}
+.value-panel{background:linear-gradient(150deg,#241245,#6c3df4 135%);color:#fff;border-radius:30px;padding:36px;box-shadow:var(--shadow)}
+.value-panel .eyebrow{color:#ffd84d}
+.value-panel h3{font-size:clamp(28px,3.4vw,38px);margin:10px 0 8px}
+.value-panel h3 em{color:var(--lilac);font-style:italic}
+.value-panel>p{color:#e3dcff;line-height:1.7;font-size:15.5px;margin-bottom:22px}
+.glance{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.glance li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:15px 17px;line-height:1.45}
+.glance b{display:block;font-family:Fraunces,Georgia,serif;font-size:25px;line-height:1.1;color:#ffd84d}
+.glance span{font-size:13.5px;font-weight:700;color:#efeaff}
+.value-panel .per{margin-top:20px;background:rgba(255,216,77,.14);border:1px solid rgba(255,216,77,.35);border-radius:16px;padding:15px 18px;line-height:1.65;font-size:15px}
+.value-panel .per strong{color:#ffd84d}
+.trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.trust-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.trust-card .ico{width:48px;height:48px;border-radius:15px;background:var(--lilac-soft);display:flex;align-items:center;justify-content:center;margin-bottom:15px}
+.trust-card .ico svg{width:24px;height:24px;fill:none;stroke:var(--purple-dark);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.trust-card h3{font-size:21px;margin-bottom:8px}
+.trust-card p{color:var(--muted);font-size:14.5px;line-height:1.65}
+.trust-card p strong{color:var(--ink)}
+.buy-line{margin-top:22px;background:var(--ink);color:#fff;border-radius:26px;padding:26px 30px;display:flex;gap:22px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.buy-line p{font-size:16.5px;line-height:1.7;max-width:760px}
+.buy-line p strong{color:#ffd84d}
+.buy-line .btn{flex:none}
 
 /* ---------- Replacement promise ---------- */
 .promise{background:linear-gradient(140deg,#eaf6ee,#fdf6e0);border:1px solid #d8e6cf;border-radius:30px;padding:40px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
@@ -324,7 +334,7 @@ dialog.checkout{max-width:620px}
 @media(max-width:1020px){
   .grid{grid-template-columns:1fr 1fr}
   .pain-grid{grid-template-columns:1fr 1fr}
-  .steps{grid-template-columns:1fr 1fr}
+  .value-grid{grid-template-columns:1fr}
   .bonus-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:900px){
@@ -334,6 +344,7 @@ dialog.checkout{max-width:620px}
   .menu-btn{display:block}
   .bag-btn{margin-left:0}
   .ba-grid,.fit-grid{grid-template-columns:1fr}
+  .trust-grid{grid-template-columns:1fr 1fr}
   .foot{grid-template-columns:1fr}
 }
 @media(max-width:860px){
@@ -347,7 +358,11 @@ dialog.checkout{max-width:620px}
 }
 @media(max-width:600px){
   section{padding:52px 0}
-  .grid,.pain-grid,.steps,.steps.three,.bonus-grid{grid-template-columns:1fr}
+  .grid,.pain-grid,.bonus-grid,.trust-grid{grid-template-columns:1fr}
+  .glance{grid-template-columns:1fr 1fr}
+  .value-panel{padding:28px 22px}
+  .buy-line{padding:24px 22px}
+  .buy-line .btn{width:100%}
   .hero{padding:36px 0 52px}
   .hero-visual{min-height:500px;border-radius:26px}
   .hv-cover{bottom:104px}
@@ -383,7 +398,7 @@ dialog.checkout{max-width:620px}
       <a href="#products">Products</a>
       <a href="#bundle">Mega Bundle</a>
       <a href="#bonuses">Bonuses</a>
-      <a href="#how">Kaise khareedein</a>
+      <a href="#how">Kya milega</a>
       <a href="#faq">FAQ</a>
     </div>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileLinks">Menu</button>
@@ -393,7 +408,7 @@ dialog.checkout{max-width:620px}
     <a href="#products">Products</a>
     <a href="#bundle">Mega Bundle — ₹299</a>
     <a href="#bonuses">Bonuses</a>
-    <a href="#how">Kaise khareedein</a>
+    <a href="#how">Kya milega</a>
     <a href="#faq">FAQ</a>
     <a href="https://wa.me/918755087244?text=Namaste%20DesignNest%21%20Mujhe%20aapke%20products%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener">WhatsApp par baat karo — +91 87550 87244</a>
   </div>
@@ -785,22 +800,53 @@ dialog.checkout{max-width:620px}
 <section id="how" aria-labelledby="how-h">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="eyebrow">Kaise kaam karta hai</div>
-      <h2 id="how-h">Khareedna bhi aasan, <em>use karna bhi</em></h2>
-      <p>Payment QR page par khula nahi dikhta — wo sirf checkout ke aakhri step mein khulta hai, taaki aap pehle summary dekh kar confirm kar sako.</p>
+      <div class="eyebrow">₹299 mein kya milta hai</div>
+      <h2 id="how-h">Ek payment, <em>poora creator system</em></h2>
+      <p>Alag-alag khareedne par yehi saamaan ₹2,244 ka padta hai. Bundle mein sab ek saath, ek hi baar ke ₹299 mein — bina subscription, bina chhupa charge.</p>
     </div>
-    <h3 class="how-sub reveal">Khareedne ke <span>4 steps</span></h3>
-    <div class="steps">
-      <article class="step reveal"><div class="n">1</div><h3>Buy dabao, checkout khulega</h3><p>Kisi bhi product ya bundle par <strong>Buy on WhatsApp</strong> dabao. Checkout mein order summary aur exact amount dikhega.</p></article>
-      <article class="step reveal"><div class="n">2</div><h3>QR scan karke pay karo</h3><p>Checkout ke andar hi payment QR khulega. Kisi bhi UPI app se scan karke <strong>exact amount</strong> pay karo.</p></article>
-      <article class="step reveal"><div class="n">3</div><h3>Screenshot WhatsApp par bhejo</h3><p>“Payment ho gaya” step par button dabao — <strong>+91 87550 87244</strong> par message taiyaar milega, screenshot saath bhej do.</p></article>
-      <article class="step reveal"><div class="n">4</div><h3>Files usi chat mein milengi</h3><p>Payment confirm hote hi normal <strong>PDF/files seedha usi WhatsApp chat</strong> mein bhej di jayengi. Files page par bhi confirmation ke baad ka raasta dikhega.</p></article>
+    <div class="value-grid">
+      <article class="value-panel reveal">
+        <div class="eyebrow">Ek nazar mein bundle</div>
+        <h3>6 products + 5 bonuses, <em>kul 11 cheezein</em></h3>
+        <p>Har cheez ka apna kaam hai — ideas, prompts, planning, branding aur bechne ke scripts, sab ek hi jagah.</p>
+        <ul class="glance">
+          <li><b>100</b><span>reel ideas — Creator Reel Vault</span></li>
+          <li><b>120</b><span>ChatGPT prompts — Prompt Playbook</span></li>
+          <li><b>30 din</b><span>content calendar — Calendar Kit</span></li>
+          <li><b>Brand kit</b><span>colours, fonts, Canva setup</span></li>
+          <li><b>20 page</b><span>printable Focus Planner</span></li>
+          <li><b>12 slide</b><span>Pitch Deck ka dhacha</span></li>
+          <li><b>50 + 8</b><span>caption templates + WhatsApp scripts</span></li>
+          <li><b>3 bonus</b><span>growth checklist + 2 trackers</span></li>
+        </ul>
+        <p class="per"><strong>Hisaab seedha hai:</strong> ₹2,244 ka saamaan ₹299 mein — har product ₹50 se bhi kam mein padta hai, aur 5 bonuses included hain.</p>
+      </article>
+      <div class="trust-grid">
+        <article class="trust-card reveal">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 7.5c0-1.7 2.2-3 5-3s5 1.3 5 3-2 2.6-5 3.2-5 1.5-5 3.3 2.2 3 5 3 5-1.3 5-3"/></svg></div>
+          <h3>One-time ₹299, bas</h3>
+          <p>MRP ₹999, launch price <strong>₹299</strong>. Koi subscription nahi, koi monthly charge nahi — ek baar pay karo, bundle aapka.</p>
+        </article>
+        <article class="trust-card reveal">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9-4-1.3-7-4.4-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4.5"/></svg></div>
+          <h3>Original products, saaf licence</h3>
+          <p>Saare products DesignNest ke apne banaye hue hain. <strong>Personal aur apne business ke commercial use</strong> ke liye theek hai — aage bechna ya baantna allowed nahi.</p>
+        </article>
+        <article class="trust-card reveal">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+          <h3>Payment summary ke baad</h3>
+          <p>QR page par khula nahi dikhta — wo <strong>sirf checkout mein</strong>, order summary aur exact amount dekhne ke baad khulta hai.</p>
+        </article>
+        <article class="trust-card reveal">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.3L21 8"/><path d="M21 3v5h-5"/></svg></div>
+          <h3>Delivery aur replacement</h3>
+          <p>Payment confirm hote hi normal <strong>PDF/files WhatsApp par</strong> milti hain. File kharab ya galat nikle to sahi file dobara bhej di jayegi.</p>
+        </article>
+      </div>
     </div>
-    <h3 class="how-sub reveal">Use karne ke <span>3 steps</span></h3>
-    <div class="steps three">
-      <article class="step light-card reveal"><div class="n">1</div><h3>Ek product se shuru karo</h3><p>Sab ek saath kholne ki zaroorat nahi. Pehle Reel Vault ya Calendar uthao — jo aaj ka kaam roke hue hai.</p></article>
-      <article class="step light-card reveal"><div class="n">2</div><h3>Kit ke steps follow karo</h3><p>Har PDF mein tareeka step-by-step diya hai. Prompt copy karo, calendar bharo, ya brand colours fix karo.</p></article>
-      <article class="step light-card reveal"><div class="n">3</div><h3>Post karo, track karo</h3><p>Content tracker mein likho kya post kiya. Hafte mein ek baar planner se reset karo — consistency yahi se banti hai.</p></article>
+    <div class="buy-line reveal">
+      <p><strong>Khareedna seedha hai:</strong> Buy dabao → checkout mein QR se pay karo → screenshot WhatsApp <strong>+91 87550 87244</strong> par bhejo → files usi chat mein mil jayengi.</p>
+      <a class="btn wa" href="https://wa.me/918755087244?text=Namaste%20DesignNest%21%20Mujhe%20Creator%20Mega%20Bundle%20khareedna%20hai%20%E2%80%94%20launch%20price%20%E2%82%B9299%20%28MRP%20%E2%82%B9999%2C%20alag-alag%20total%20%E2%82%B92%2C244%29.%20Payment%20ka%20screenshot%20main%20yahin%20share%20karunga/karungi.%20Confirm%20hote%20hi%20bundle%20ki%20normal%20PDF/files%20yahin%20bhej%20dena." data-checkout="mega-bundle" target="_blank" rel="noopener">Buy on WhatsApp — ₹299</a>
     </div>
   </div>
 </section>
